@@ -177,21 +177,17 @@
         margin-bottom: 10px;
     }
 
-    .commission .btn {
-        display: inline-block;
+    .commission .email-line {
         margin-top: 16px;
-        padding: 12px 28px;
-        border: 1px solid var(--accent);
-        border-radius: 4px;
-        color: var(--accent);
-        text-decoration: none;
-        font-size: 1.25rem;
-        letter-spacing: 1px;
     }
 
-    .commission .btn:hover {
-        background: var(--accent);
-        color: #000000;
+    .commission .email-line a {
+        color: var(--accent);
+        text-decoration: none;
+    }
+
+    .commission .email-line a:hover {
+        text-decoration: underline;
     }
     </style>
 </head>
@@ -238,7 +234,7 @@
                 </svg>
             </span>
         </a>
-        <a href="mailto:brandonkarlhoffmann@gmail.com" aria-label="Email" title="Email">
+        <a href="#" class="js-nav-email" aria-label="Email" title="Email">
             <span class="icon">
                 <svg viewBox="0 0 40 40" aria-hidden="true">
                     <path d="M37.5,12.6l-17.5,11.9L2.5,12.6c-.2-.1-.3-.2-.5-.2v-2.7c0-.8.6-1.4,1.4-1.4h33.1c.8,0,1.4.6,1.4,1.4v2.7c-.2,0-.4,0-.5.2ZM19.5,26.3c.2.1.3.2.5.2s.4,0,.5-.2l17.5-11.9v16.9c0,.8-.6,1.4-1.4,1.4H3.4c-.8,0-1.4-.6-1.4-1.4V14.4l17.5,11.9Z"/>
@@ -286,7 +282,10 @@
                 <br>
                 Weddings, birthdays, memorials, anniversaries, or just because.
             </p>
-            <a class="btn" href="mailto:brandonkhoffmann@gmail.com?subject=Commissioned%20Poem%20Inquiry">Email to Inquire</a>
+            <p class="email-line">
+                Email: 
+                <a class="js-poetry-email" href="#">brandonkhoffmann[at]gmail.com</a>
+            </p>
         </div>
     </section>
 
@@ -298,6 +297,21 @@
             </p>
         </div>
     </footer>
+
+    <script>
+    (function() {
+        var addr = ['brandon', 'khoffmann', '@', 'gma', 'il', '.com'].join('');
+        var mailto = ['mai', 'lto', ':'].join('');
+        var inquiry = document.querySelector('.js-poetry-email');
+        if (inquiry) {
+            inquiry.setAttribute('href', mailto + addr + '?subject=' + encodeURIComponent('Commissioned Poem Inquiry'));
+        }
+        var nav = document.querySelector('.js-nav-email');
+        if (nav) {
+            nav.setAttribute('href', mailto + addr);
+        }
+    })();
+    </script>
 
 </body>
 </html>
