@@ -47,7 +47,7 @@
         font-size: clamp(1.7rem, 7vw, 3rem);
         line-height: 1.1;
         letter-spacing: 2px;
-        white-space: nowrap;
+        white-space: normal; overflow-wrap: break-word;
     }
 
     header .tagline {
@@ -189,7 +189,10 @@
     .commission .email-line a:hover {
         text-decoration: underline;
     }
-    </style>
+    
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .links a, footer a, .commission .email-line a { min-height: 44px; display: inline-flex; align-items: center; }
+</style>
 </head>
 <body>
 
