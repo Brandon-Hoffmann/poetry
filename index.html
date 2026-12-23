@@ -505,10 +505,12 @@
                 <h2>Newsletter</h2>
                 <p>Poetry news by email.</p>
             </div>
-            <form id="newsletter-form">
+            <form id="newsletter-form" action="https://script.google.com/macros/s/AKfycbwjTl-1NinGg2aNZiVVzWi4fJuJnLwJZorOCcMS7ecEte0K52Kjw5orLM8QvowgtP9BYg/exec" method="post">
                 <div class="field"><label for="newsletter-email">Your email</label><input id="newsletter-email" name="email" type="email" autocomplete="email" required></div>
+                <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="hidden" name="source" value="poetry">
                 <button type="submit">Join the email list</button>
-                <p class="note">This opens your email app with a join request.</p>
+                <p class="note">Karl Creative Studios email list. No spam.</p>
             </form>
         </div>
     </section>
@@ -562,14 +564,6 @@
                     'Please confirm before I pay.'
                 ].join('\n');
                 window.location.href = mailto + addr + '?subject=' + encodeURIComponent('Signed copy request') + '&body=' + encodeURIComponent(body);
-            });
-        }
-        var newsletter = document.getElementById('newsletter-form');
-        if (newsletter) {
-            newsletter.addEventListener('submit', function(event) {
-                event.preventDefault();
-                var body = 'Please add ' + document.getElementById('newsletter-email').value + ' to the poetry newsletter.';
-                window.location.href = mailto + addr + '?subject=' + encodeURIComponent('Poetry newsletter join') + '&body=' + encodeURIComponent(body);
             });
         }
     })();
