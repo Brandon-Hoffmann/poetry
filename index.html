@@ -569,5 +569,27 @@
     })();
     </script>
 
+    <script>
+    (function () {
+        if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+        if (location.hostname !== 'brandonkarlhoffmann.com' &&
+            location.hostname !== 'www.brandonkarlhoffmann.com') return;
+        var width = window.innerWidth || screen.width || 0;
+        var device = width < 768 ? 'mobile' : (width < 1024 ? 'tablet' : 'desktop');
+        fetch('https://tumfspclwmftbtevqxjd.supabase.co/functions/v1/poetry-visit', {
+            method: 'POST',
+            keepalive: true,
+            headers: {
+                'Content-Type': 'application/json',
+                'apikey': 'sb_publishable_jkjohVV85czLkn30fwhFmQ_YkH6SIgF'
+            },
+            body: JSON.stringify({
+                page_path: location.pathname,
+                referrer: document.referrer || '',
+                device: device
+            })
+        }).catch(function () {});
+    })();
+    </script>
 </body>
 </html>
