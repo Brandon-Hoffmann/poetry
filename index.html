@@ -98,7 +98,7 @@
 
     .links {
         display: flex;
-        gap: 16px;
+        gap: 20px;
         justify-content: center;
         flex-wrap: wrap;
         max-width: 640px;
@@ -109,12 +109,21 @@
     .links a {
         color: var(--text);
         text-decoration: none;
-        border-radius: 50%;
+        border-radius: 12px;
+        flex-direction: column;
+        gap: 6px;
+        width: 76px;
+    }
+
+    .links .link-label {
+        font-size: 0.75rem;
+        line-height: 1.2;
+        white-space: nowrap;
     }
 
     .links .icon {
-        width: 56px;
-        height: 56px;
+        width: 64px;
+        height: 64px;
         border: 1px solid var(--line);
         border-radius: 50%;
         display: flex;
@@ -123,8 +132,8 @@
     }
 
     .links .icon svg {
-        width: 26px;
-        height: 26px;
+        width: 30px;
+        height: 30px;
         fill: none;
         stroke: currentColor;
         stroke-width: 1.8;
@@ -148,12 +157,20 @@
     @media (max-width: 639px) {
         .links {
             flex-wrap: nowrap;
-            gap: 6px;
-            padding: 0 12px 36px;
+            gap: 4px;
+            padding: 0 8px 36px;
+        }
+        .links a {
+            flex: 1 1 0;
+            min-width: 0;
+            width: auto;
+        }
+        .links .link-label {
+            font-size: 0.6875rem;
         }
         .links .icon {
-            width: min(40px, calc((100vw - 68px) / 8));
-            height: min(40px, calc((100vw - 68px) / 8));
+            width: 48px;
+            height: 48px;
         }
         .links .icon svg {
             width: 50%;
@@ -397,29 +414,25 @@
     </section>
 
     <nav class="links" aria-label="Poetry links">
-        <a href="https://medium.com/@brandonkarlhoffmann" target="_blank" rel="noopener" aria-label="Medium" title="Medium">
-            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse class="filled" cx="6.5" cy="12" rx="4.5" ry="5.5"/><ellipse class="filled" cx="15.5" cy="12" rx="2.3" ry="5.3"/><ellipse class="filled" cx="20.3" cy="12" rx="0.9" ry="5.1"/></svg></span>
-        </a>
         <a href="https://brandonkarlhoffmann.substack.com/" target="_blank" rel="noopener" aria-label="Substack" title="Substack">
             <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="filled" d="M4 4.5h16v2.4H4zM4 9h16v2.4H4zM4 13.5h16V20l-8-4.2L4 20z"/></svg></span>
+            <span class="link-label">Substack</span>
+        </a>
+        <a href="https://medium.com/@brandonkarlhoffmann" target="_blank" rel="noopener" aria-label="Medium" title="Medium">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse class="filled" cx="6.5" cy="12" rx="4.5" ry="5.5"/><ellipse class="filled" cx="15.5" cy="12" rx="2.3" ry="5.3"/><ellipse class="filled" cx="20.3" cy="12" rx="0.9" ry="5.1"/></svg></span>
+            <span class="link-label">Medium</span>
         </a>
         <a href="https://www.youtube.com/@karlhoff72" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
             <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="12" rx="3"/><path class="filled" d="M10.2 9.4v5.2L14.8 12z"/></svg></span>
+            <span class="link-label">YouTube</span>
         </a>
         <a href="https://www.tiktok.com/@karlhoff72" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
             <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 4v10.6a4.1 4.1 0 1 1-3.4-4"/><path d="M14.5 4c.4 2.7 2 4.4 4.8 4.8"/></svg></span>
+            <span class="link-label">TikTok</span>
         </a>
         <a href="https://www.instagram.com/karlhoff72" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
             <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle class="filled" cx="17" cy="7" r="1.1"/></svg></span>
-        </a>
-        <a href="#" class="js-nav-email" aria-label="Email" title="Email">
-            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 5.5L19.5 7"/></svg></span>
-        </a>
-        <a href="#newsletter" aria-label="Newsletter" title="Newsletter">
-            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 16.5v-5a6 6 0 0 1 12 0v5l1.5 2.5h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span>
-        </a>
-        <a href="#commission" aria-label="Commission a poem" title="Commission a poem">
-            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4c-6.2.2-11.8 5.4-13 12.4L5 20l3.6-2C15.6 16.8 19.8 11.2 20 4z"/><path d="M7.5 16.5C10 12.2 13.8 8.4 18 6"/></svg></span>
+            <span class="link-label">Instagram</span>
         </a>
     </nav>
 
