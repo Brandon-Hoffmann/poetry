@@ -54,7 +54,7 @@
     }
 
     header {
-        padding: 44px 0 24px;
+        padding: 44px 0 6px;
     }
 
     header h1 {
@@ -213,9 +213,8 @@
 
 
     .book { text-align: left; display: flex; flex-direction: column; height: 100%; }
-    .book h2 { font-size: 1.15rem; font-weight: 500; line-height: 1.25; margin: 12px 0 4px; }
+    .book h2 { font-size: 1.15rem; font-weight: 500; line-height: 1.25; margin: 12px 0 4px; min-height: calc(1.15rem * 1.25 * 2); }
     .book .kind { color: var(--muted); font-style: italic; font-size: 0.8em; font-weight: 400; white-space: nowrap; }
-    @media (max-width: 639px) { .book h2:has(.kind) { font-size: 0.92rem; } }
     .buy-row { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; padding-top: 0; }
     .buy-row a { min-height: 44px; width: 100%; display: inline-flex; align-items: center; justify-content: center; text-align: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); text-decoration: none; font-size: 1rem; line-height: 1.2; }
     .buy-row a.primary { border-color: var(--accent); color: var(--accent); }
@@ -392,12 +391,7 @@
 
     <section class="intro">
         <div class="wrap">
-            <p>I enjoy attempting to build thought-provoking word messes into cleaner verse.</p>
-            <p>
-                Lover of the 
-                <em>try everything while you can</em>
-                 mentality.
-            </p>
+            <p>Building thought-provoking word messes into cleaner verse.</p>
             <p class="location">Based in College Park, Maryland.</p>
         </div>
     </section>
@@ -506,7 +500,7 @@
         <div class="wrap">
             <div class="section-head">
                 <h2>Signed copies</h2>
-                <p>Request a signed copy direct. I confirm by email before any payment.</p>
+                <p>Request a signed copy directly. I confirm by email before any payment.</p>
             </div>
             <div class="price-list" aria-label="Signed copy prices">
                 <div><span>Book, signed</span><strong>$30</strong></div>
@@ -518,7 +512,6 @@
                 <div class="field"><label for="signed-email">Your email</label><input id="signed-email" name="email" type="email" autocomplete="email" required></div>
                 <div class="field"><label for="signed-choice">Signed copy</label>
                     <select id="signed-choice" name="choice" required>
-                        <option value="" selected>Choose a signed copy</option>
                         <option value="Deep Rest, signed book, $30">Deep Rest, $30</option>
                         <option value="Elemental Epiphany, signed book, $30">Elemental Epiphany, $30</option>
                         <option value="Cigarette Butts in a Teacup, signed book, $30">Cigarette Butts in a Teacup, $30</option>
@@ -527,7 +520,7 @@
                         <option value="Life Uncharted, signed chapbook, $21">Life Uncharted, chapbook, $21</option>
                     </select>
                 </div>
-                <div class="field"><label for="signed-note">Name to sign to, shipping town and ZIP</label><textarea id="signed-note" name="note" required aria-describedby="signed-note-help"></textarea><p class="note" id="signed-note-help" style="text-align:left">Used only to sign and ship your copy.</p></div>
+                <div class="field"><label for="signed-note">Name to sign to, shipping address and ZIP</label><textarea id="signed-note" name="note" required></textarea></div>
                 <button type="submit">Request signed copy</button>
                 <p class="note">This opens your email app. No payment is taken here.</p>
             </form>
@@ -538,14 +531,13 @@
         <div class="wrap">
             <div class="section-head">
                 <h2>Newsletter</h2>
-                <p>Poetry news by email, through the Karl Creative Studios email list.</p>
+                <p>Poetry news by email.</p>
             </div>
             <form id="newsletter-form" action="https://script.google.com/macros/s/AKfycbwjTl-1NinGg2aNZiVVzWi4fJuJnLwJZorOCcMS7ecEte0K52Kjw5orLM8QvowgtP9BYg/exec" method="post">
                 <div class="field"><label for="newsletter-email">Your email</label><input id="newsletter-email" name="email" type="email" autocomplete="email" required></div>
                 <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <input type="hidden" name="source" value="poetry">
                 <button type="submit">Join the email list</button>
-                <p class="note">Karl Creative Studios email list. No spam.</p>
             </form>
         </div>
     </section>
@@ -555,7 +547,6 @@
             <h2>Commission a Poem</h2>
             <p>Weddings, birthdays, memorials, anniversaries, or just because.
             </p>
-            <p><a class="button js-poetry-email" href="#commission">Email a commission inquiry</a></p>
             <p class="email-line">
                 Email: 
                 <a class="js-poetry-email" href="#">brandonkhoffmann[at]gmail.com</a>
